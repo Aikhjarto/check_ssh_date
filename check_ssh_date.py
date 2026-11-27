@@ -10,7 +10,7 @@ import subprocess
 import sys
 import time
 
-VERSION = '0.1'
+VERSION = '0.1.1'
 
 OK, WARNING, CRITICAL, UNKNOWN = range(4)
 STATE_NAMES = ('OK', 'WARNING', 'CRITICAL', 'UNKNOWN')
