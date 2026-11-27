@@ -61,11 +61,12 @@ def parse_remote_time(text):
     """Parse the output of "date +%s.%N".
 
     Returns the time in seconds and whether it has a fractional part; a
-    date without %N (busybox, BSD) prints the seconds followed by "%N" or
-    "N". Returns None for other output.
+    date without %N (busybox, BSD) prints the seconds followed by "%N", "N"
+    or, as busybox on OpenWrt does, nothing after the dot. Returns None for
+    other output.
     """
     m = re.match(r'\s*(\d+)(\.\d+)?(\S*)\s*$', text)
-    if not m or m.group(3) not in ('', '.%N', '.N'):
+    if not m or m.group(3) not in ('', '.', '.%N', '.N'):
         return None
     return float(m.group(1) + (m.group(2) or '')), m.group(2) is not None
 

@@ -82,6 +82,13 @@ class CheckSshDateTest(unittest.TestCase):
         self.fake_offset(0, fmt='%d.%%N')
         rc, out = self.run_plugin('-H', 'host', '-w', '1', '-c', '5')
         self.assertEqual(rc, 0, out)
+        # busybox on OpenWrt: the unsupported %N becomes nothing, only the dot is left
+        self.fake_offset(0, fmt='%d.')
+        rc, out = self.run_plugin('-H', 'host', '-w', '1', '-c', '5')
+        self.assertEqual(rc, 0, out)
+        self.fake_offset(7, fmt='%d.')
+        rc, out = self.run_plugin('-H', 'host', '-w', '1', '-c', '5')
+        self.assertEqual(rc, 2, out)
 
     def test_ssh_arguments(self):
         self.fake_offset(0)
